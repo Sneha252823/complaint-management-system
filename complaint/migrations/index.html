@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Chat Board</title>
+</head>
+<body>
+  <h2>Chat Board</h2>
+  <div id="messages"></div>
+  <input id="msgBox" placeholder="Type a message...">
+  <button onclick="sendMessage()">Send</button>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js";
+    import { getDatabase, ref, push, onChildAdded } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT.firebaseapp.com",
+      databaseURL: "https://YOUR_PROJECT.firebaseio.com",
+      projectId: "YOUR_PROJECT"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+    const msgRef = ref(db, "messages");
+
+    function sendMessage() {
+      let text = document.getElementById("msgBox").value;
+      push(msgRef, text);
+      document.getElementById("msgBox").value = "";
+    }
+
+    onChildAdded(msgRef, (data) => {
+      let div = document.createElement("div");
+      div.textContent = data.val();
+      document.getElementById("messages").appendChild(div);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student List</title>
+    <style>
+        /* styles.css */
+table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 8px;
+}
+
+button {
+    background-color: #4CAF50;
+    color: white;
+    padding: 8px 16px;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+
+    </style>
+</head>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Complaint List</title>
+</head>
+<body>
+    <h1>Complaint List</h1>
+    <table style="border-collapse: collapse; width: 100%;">
+        <tr>
+            <th style="border: 1px solid #ddd; padding: 8px;">s.no</th>
+            <th style="border: 1px solid #ddd; padding: 8px;">Student Name</th>
+            <th style="border: 1px solid #ddd; padding: 8px;">Department</th>
+            <th style="border: 1px solid #ddd; padding: 8px;">Year</th>
+            <th style="border: 1px solid #ddd; padding: 8px;">Complaint</th>
+            <th style="border: 1px solid #ddd; padding: 8px;">Action</th>
+        </tr>
+        {% for complaint in complaints %}
+        <tr>
+            <td style="border: 1px solid #ddd; padding: 8px;">{{ forloop.counter }}</td>
+            <td style="border: 1px solid #ddd; padding: 8px;">{{ complaint.student_name }}</td>
+            <td style="border: 1px solid #ddd; padding: 8px;">{{ complaint.department }}</td>
+            <td style="border: 1px solid #ddd; padding: 8px;">{{ complaint.year }}</td>
+            <td style="border: 1px solid #ddd; padding: 8px;">{{ complaint.complaint }}</td>
+            <td style="border: 1px solid #ddd; padding: 8px;">
+                <form action="{% url 'solved' complaint.id %}" method="post">
+                    {% csrf_token %}
+                    <button type="submit" name="action" value="approve" style="background-color: #4CAF50; color: white; padding: 8px 16px; border: none; cursor: pointer; border-radius: 4px;">Solved</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

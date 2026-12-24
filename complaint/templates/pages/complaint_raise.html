@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Complaint Form</title>
+</head>
+<style>
+
+
+   body {
+    font-family: Arial, sans-serif;
+    text-align: center; 
+    min-height: 100vh;
+    background: linear-gradient(rgba(0,0,0,0.7), #06d0f9), url('/static/assets/painting-mountain-lake-with-mountain-background_188544-9126.avif') no-repeat;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+form {
+    width: 90%;
+    max-width: 600px;
+}
+
+.input-group {
+    margin-bottom: 30px;
+    position: relative;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 10px;
+    outline: 0;
+    border: 1px solid #fff;
+    color: #fff;
+    background: transparent;
+    font-size: 15px;
+}
+
+label {
+    height: 100%;
+    position: absolute;
+    left: 0;
+    top: 0;
+    padding: 10px;
+    color: #fff;
+    cursor: text;
+    transition: 0.2s;
+}
+
+button {
+    padding: 10px 0;
+    color: #fff;
+    outline: none;
+    background: transparent;
+    border: 1px solid #fff;
+    width: 100%;
+    cursor: pointer;
+}
+
+input:focus~label,
+input:valid~label,
+textarea:focus~label,
+textarea:valid~label {
+    top: -35px;
+    font-size: 14px;
+}
+
+h2{
+  color: #fff;
+}
+
+.row{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.row .input-group{
+  flex-basis: 48%;
+}
+</style>
+<body>
+    <form action="complaint_handler." method="POST">
+      <h2>Student Complaint Form</h2>
+
+      <div class="row">
+        <div class="input-group">  
+          <input type="text" id="studentid"  required>
+          <label for="studentid">Student ID:</label>
+        </div>
+  
+        <div class="input-group"> 
+          <input type="text" id="student_name" name="student_name" required>
+          <label for="student_name">Student Name:</label>
+        </div>
+      </div>
+    <div class="row">
+      <div class="input-group">   
+        <input type="text" id="department" name="department" required>
+        <label for="department">Department:</label>
+      </div>
+
+      <div class="input-group">  
+        <input type="text" id="year" name="year" required>
+        <label for="year">Year:</label>
+      </div>
+    </div> 
+
+      <div class="input-group">  
+        <textarea id="complaint" name="complaint" rows="8" cols="50" required></textarea>
+        <label for="complaint">Complaint:</label>
+      </div>
+        <button type="submit">submit</button>
+    </form>
+</body>
+</html>

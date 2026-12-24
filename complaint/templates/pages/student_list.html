@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student List</title>
+    <style>
+        /* styles.css */
+
+        body{
+	/* background: rgb(17, 8, 8); */
+  background: url('/static/assets/abstract-textured-backgound_1258-30461.avif') no-repeat;
+    background-size: cover;
+    background-position: center;
+    color: #ddd;
+}       
+table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 8px;
+}
+
+button {
+    background-color: #4CAF50;
+    color: white;
+    padding: 8px 16px;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+button.reject {
+    background-color: #f44336;
+}
+
+    </style>
+</head>
+<body>
+    <h1>Student List</h1>
+    <table style="border-collapse: collapse; width: 100%;">
+        <tr>
+            <th style="border: 1px solid #ddd; padding: 8px;">Student Name</th>
+            <th style="border: 1px solid #ddd; padding: 8px;">Student id</th>
+            <th style="border: 1px solid #ddd; padding: 8px;">Department</th>
+            <th style="border: 1px solid #ddd; padding: 8px;">Student email</th>
+            <th style="border: 1px solid #ddd; padding: 8px;">Action</th>
+        </tr>
+        {% for student in students %}
+        <tr>
+            <td style="border: 1px solid #ddd; padding: 8px;">{{ student.name }}</td>
+            <td style="border: 1px solid #ddd; padding: 8px;">{{ student.student_id }}</td>
+            <td style="border: 1px solid #ddd; padding: 8px;">{{ student.department }}</td>
+            <td style="border: 1px solid #ddd; padding: 8px;">{{ student.email }}</td>
+            <td style="border: 1px solid #ddd; padding: 8px;">
+                <form action="{% url 'approve_student' student.id %}" method="post">
+                    {% csrf_token %}
+                    <button type="submit" name="action" value="approve" style="background-color: #4CAF50; color: white; padding: 8px 16px; border: none; cursor: pointer; border-radius: 4px;">Approve</button>
+                    <button type="submit" name="action" value="reject" style="background-color: #f44336; color: white; padding: 8px 16px; border: none; cursor: pointer; border-radius: 4px;">Reject</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+
+</html>
